@@ -4,6 +4,7 @@ define('DATA_DIR', __DIR__ . '/../data');
 define('UPLOADS_DIR', __DIR__ . '/../uploads');
 define('AUTH_FILE', DATA_DIR . '/auth.json');
 define('LINKS_FILE', DATA_DIR . '/links.json');
+define('BUNDLES_FILE', DATA_DIR . '/bundles.json');
 
 function read_json_file(string $path): array
 {
@@ -78,4 +79,37 @@ function delete_link_by_token(string $token): void
 {
     $links = array_values(array_filter(get_links(), fn($l) => !hash_equals($l['token'], $token)));
     save_links($links);
+}
+
+function get_bundles(): array
+{
+    return read_json_file(BUNDLES_FILE);
+}
+
+function save_bundles(array $bundles): void
+{
+    write_json_file(BUNDLES_FILE, $bundles);
+}
+
+function add_bundle(array $bundle): void
+{
+    $bundles = get_bundles();
+    $bundles[] = $bundle;
+    save_bundles($bundles);
+}
+
+function find_bundle_by_token(string $token): ?array
+{
+    foreach (get_bundles() as $bundle) {
+        if (hash_equals($bundle['token'], $token)) {
+            return $bundle;
+        }
+    }
+    return null;
+}
+
+function delete_bundle_by_token(string $token): void
+{
+    $bundles = array_values(array_filter(get_bundles(), fn($b) => !hash_equals($b['token'], $token)));
+    save_bundles($bundles);
 }
