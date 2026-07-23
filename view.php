@@ -21,16 +21,12 @@ if (!is_string($token) || !preg_match('/^[a-f0-9]{32}$/', $token)) {
 <body class="viewer-body">
 <?php if (!$link): ?>
     <div class="auth-box">
-        <img src="assets/img/logo.png" alt="Transilvania Nuts" class="brand-logo">
         <h1>Document indisponibil</h1>
         <p>Linkul este invalid sau documentul a fost sters.</p>
     </div>
 <?php else: ?>
     <div class="viewer-header">
-        <div class="viewer-brand">
-            <img src="assets/img/logo.png" alt="Transilvania Nuts">
-            <span><?= htmlspecialchars($link['original_name']) ?></span>
-        </div>
+        <span><?= htmlspecialchars($link['original_name']) ?></span>
         <a href="pdf.php?t=<?= urlencode($token) ?>" target="_blank" rel="noopener">Deschide in tab nou</a>
     </div>
     <iframe class="viewer-frame" src="pdf.php?t=<?= urlencode($token) ?>"></iframe>

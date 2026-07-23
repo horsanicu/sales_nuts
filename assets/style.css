@@ -14,7 +14,7 @@ body {
     background: #f4f5f0;
     color: var(--tn-text);
 }
-.brand-logo { display: block; max-width: 190px; margin: 0 auto 20px; }
+.brand-logo { display: block; width: 65%; max-width: 220px; height: auto; margin: 0 auto 20px; }
 .auth-box {
     max-width: 380px;
     margin: 70px auto;
