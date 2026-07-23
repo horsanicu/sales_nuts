@@ -1,0 +1,103 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_login();
+
+if (isset($_GET['delete']) && preg_match('/^[a-f0-9]{32}$/', $_GET['delete'])) {
+    $token = $_GET['delete'];
+    if (isset($_GET['csrf']) && hash_equals($_SESSION['csrf'] ?? '', $_GET['csrf'])) {
+        $link = find_link_by_token($token);
+        if ($link) {
+            $path = UPLOADS_DIR . '/' . $link['stored_name'];
+            if (is_file($path)) {
+                unlink($path);
+            }
+            delete_link_by_token($token);
+            $_SESSION['flash_success'] = 'Document sters.';
+        }
+    }
+    header('Location: dashboard.php');
+    exit;
+}
+
+$csrf = csrf_token();
+$links = array_reverse(get_links());
+$flashSuccess = $_SESSION['flash_success'] ?? null;
+$flashError = $_SESSION['flash_error'] ?? null;
+unset($_SESSION['flash_success'], $_SESSION['flash_error']);
+
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['PHP_SELF']), '/');
+?>
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Panou administrare documente</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+    <div class="topbar">
+        <h1>Documente PDF</h1>
+        <div>
+            <a href="change_password.php" class="logout-link">Schimba parola</a>
+            &nbsp;|&nbsp;
+            <a href="logout.php" class="logout-link">Iesire</a>
+        </div>
+    </div>
+
+    <?php if ($flashSuccess): ?>
+        <div class="alert alert-success"><?= htmlspecialchars($flashSuccess) ?></div>
+    <?php endif; ?>
+    <?php if ($flashError): ?>
+        <div class="alert"><?= htmlspecialchars($flashError) ?></div>
+    <?php endif; ?>
+
+    <div class="card">
+        <h2>Incarca un PDF nou</h2>
+        <form method="post" action="upload.php" enctype="multipart/form-data" class="upload-form">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
+            <input type="file" name="pdf" accept="application/pdf" required>
+            <button type="submit">Incarca</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Documente incarcate</h2>
+        <?php if (!$links): ?>
+            <p class="muted">Niciun document incarcat inca.</p>
+        <?php else: ?>
+            <table class="links-table">
+                <thead>
+                    <tr>
+                        <th>Fisier</th>
+                        <th>Data</th>
+                        <th>Link pentru client</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($links as $link):
+                    $publicUrl = $baseUrl . '/view.php?t=' . urlencode($link['token']);
+                ?>
+                    <tr>
+                        <td><?= htmlspecialchars($link['original_name']) ?></td>
+                        <td><?= htmlspecialchars(date('d.m.Y H:i', strtotime($link['uploaded_at']))) ?></td>
+                        <td>
+                            <input type="text" readonly value="<?= htmlspecialchars($publicUrl) ?>" class="link-input" onclick="this.select()">
+                        </td>
+                        <td class="row-actions">
+                            <a href="<?= htmlspecialchars($publicUrl) ?>" target="_blank" rel="noopener">Vezi</a>
+                            <a href="dashboard.php?delete=<?= urlencode($link['token']) ?>&csrf=<?= urlencode($csrf) ?>"
+                               class="danger-link"
+                               onclick="return confirm('Stergi acest document?');">Sterge</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
+</div>
+</body>
+</html>

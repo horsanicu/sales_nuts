@@ -1,0 +1,5 @@
+data/auth.json
+data/links.json
+uploads/*.pdf
+!uploads/.htaccess
+.claude/
