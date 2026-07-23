@@ -32,13 +32,17 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['PHP
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Panou administrare documente</title>
+<title>Panou administrare documente - Transilvania Nuts</title>
+<link rel="icon" href="assets/img/favicon.jpeg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="page">
     <div class="topbar">
-        <h1>Documente PDF</h1>
+        <div class="topbar-brand">
+            <img src="assets/img/logo.png" alt="Transilvania Nuts">
+            <h1>Documente PDF</h1>
+        </div>
         <div>
             <a href="change_password.php" class="logout-link">Schimba parola</a>
             &nbsp;|&nbsp;

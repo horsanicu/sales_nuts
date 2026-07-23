@@ -31,13 +31,17 @@ $csrf = csrf_token();
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Schimba parola</title>
+<title>Schimba parola - Transilvania Nuts</title>
+<link rel="icon" href="assets/img/favicon.jpeg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="page">
     <div class="topbar">
-        <h1>Schimba parola</h1>
+        <div class="topbar-brand">
+            <img src="assets/img/logo.png" alt="Transilvania Nuts">
+            <h1>Schimba parola</h1>
+        </div>
         <a href="dashboard.php" class="logout-link">Inapoi la documente</a>
     </div>
 

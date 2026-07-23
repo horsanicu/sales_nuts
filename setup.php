@@ -36,11 +36,13 @@ $csrf = csrf_token();
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Configurare cont admin</title>
+<title>Configurare cont admin - Transilvania Nuts</title>
+<link rel="icon" href="assets/img/favicon.jpeg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="auth-box">
+    <img src="assets/img/logo.png" alt="Transilvania Nuts" class="brand-logo">
     <h1>Configurare cont admin</h1>
     <p class="muted">Primul pas: creeaza contul de administrator.</p>
     <?php if ($error): ?>

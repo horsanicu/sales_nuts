@@ -35,11 +35,13 @@ $csrf = csrf_token();
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Autentificare</title>
+<title>Autentificare - Transilvania Nuts</title>
+<link rel="icon" href="assets/img/favicon.jpeg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="auth-box">
+    <img src="assets/img/logo.png" alt="Transilvania Nuts" class="brand-logo">
     <h1>Autentificare</h1>
     <?php if ($error): ?>
         <div class="alert"><?= htmlspecialchars($error) ?></div>
