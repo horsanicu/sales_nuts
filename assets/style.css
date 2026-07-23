@@ -104,8 +104,8 @@ body {
 .viewer-frame { flex: 1; border: none; width: 100%; }
 .doc-tabs {
     display: flex;
-    gap: 4px;
-    padding: 8px 16px 0;
+    gap: 8px;
+    padding: 14px 16px 0;
     background: #eef2ec;
     overflow-x: auto;
 }
@@ -113,15 +113,16 @@ body {
     background: #fff;
     border: 1px solid #d5d8dd;
     border-bottom: none;
-    padding: 8px 14px;
-    border-radius: 6px 6px 0 0;
+    padding: 14px 22px;
+    border-radius: 8px 8px 0 0;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
     color: var(--tn-text);
 }
-.doc-tab.active { background: #fff; border-color: var(--tn-green); color: var(--tn-green-dark); font-weight: 600; }
+.doc-tab.active { background: #fff; border-color: var(--tn-green); color: var(--tn-green-dark); font-weight: 700; }
 .bundle-files { font-size: 13px; color: #767676; margin: 4px 0 0; }
 .select-col { width: 28px; }
 .bundle-form-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
