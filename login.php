@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($auth && hash_equals($auth['username'], $username) && password_verify($password, $auth['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['logged_in'] = true;
+        add_login($auth['username'], $_SERVER['REMOTE_ADDR'] ?? '');
         header('Location: dashboard.php');
         exit;
     }

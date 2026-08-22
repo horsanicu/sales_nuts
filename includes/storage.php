@@ -5,6 +5,7 @@ define('UPLOADS_DIR', __DIR__ . '/../uploads');
 define('AUTH_FILE', DATA_DIR . '/auth.json');
 define('LINKS_FILE', DATA_DIR . '/links.json');
 define('BUNDLES_FILE', DATA_DIR . '/bundles.json');
+define('LOGINS_FILE', DATA_DIR . '/logins.json');
 
 function read_json_file(string $path): array
 {
@@ -112,4 +113,20 @@ function delete_bundle_by_token(string $token): void
 {
     $bundles = array_values(array_filter(get_bundles(), fn($b) => !hash_equals($b['token'], $token)));
     save_bundles($bundles);
+}
+
+function get_logins(): array
+{
+    return read_json_file(LOGINS_FILE);
+}
+
+function add_login(string $username, string $ip): void
+{
+    $logins = get_logins();
+    $logins[] = [
+        'username' => $username,
+        'ip' => $ip,
+        'at' => date('c'),
+    ];
+    write_json_file(LOGINS_FILE, $logins);
 }

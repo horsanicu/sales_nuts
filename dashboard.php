@@ -32,6 +32,7 @@ if (isset($_GET['delete_bundle']) && preg_match('/^[a-f0-9]{32}$/', $_GET['delet
 $csrf = csrf_token();
 $links = array_reverse(get_links());
 $bundles = array_reverse(get_bundles());
+$logins = array_reverse(get_logins());
 $flashSuccess = $_SESSION['flash_success'] ?? null;
 $flashError = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_success'], $_SESSION['flash_error']);
@@ -67,6 +68,32 @@ $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['PHP
     <?php if ($flashError): ?>
         <div class="alert"><?= htmlspecialchars($flashError) ?></div>
     <?php endif; ?>
+
+    <div class="card">
+        <h2>Autentificari (<?= count($logins) ?>)</h2>
+        <?php if (!$logins): ?>
+            <p class="muted">Nicio autentificare inregistrata inca.</p>
+        <?php else: ?>
+            <table class="links-table">
+                <thead>
+                    <tr>
+                        <th>Utilizator</th>
+                        <th>IP</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach (array_slice($logins, 0, 20) as $entry): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($entry['username'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($entry['ip'] ?? '') ?></td>
+                        <td><?= htmlspecialchars(date('d.m.Y H:i', strtotime($entry['at'] ?? 'now'))) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
 
     <div class="card">
         <h2>Incarca un PDF nou</h2>
